@@ -1,0 +1,4 @@
+interface:
+  display_name: "环境声与声音设计"
+  short_description: "设计可长听的环境声，排查机械感与增益问题，做响度匹配和盲听对照"
+  default_prompt: "请用 $yushen-sound-design 改进听起来像风扇的溪流声，设计一轮等响度对照和读写测试。"
