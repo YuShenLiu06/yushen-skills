@@ -27,6 +27,7 @@
 | 精修文档并保留关键信息 | [文档精修](skills/doc-refine/README.md) |
 | 明确需要 LaTeX 的 PDF 排版 | [LaTeX 排版](skills/latex-pdf/README.md) |
 | 创建本地可编辑流程图 | [可编辑图](skills/editable-flowchart/README.md) |
+| 合成环境声、排查音量与盲听对比 | [声音设计](skills/yushen-sound-design/README.md) |
 
 说明页供人阅读，实际执行规则在各目录的 `SKILL.md`。
 

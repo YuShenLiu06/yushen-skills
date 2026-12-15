@@ -66,3 +66,7 @@
 写作方法可按需查 [Google 文档风格指南](https://developers.google.com/style)、[Microsoft 写作风格指南](https://learn.microsoft.com/en-us/style-guide/welcome/)、[Diátaxis](https://diataxis.fr/) 和 [Write the Docs 原则](https://www.writethedocs.org/guide/writing/docs-principles/)。本次核对了 [hyperref 官方手册](https://tug.ctan.org/macros/latex/contrib/hyperref/doc/hyperref-doc.html) 的加载顺序与 tabularx 链接脚注限制；删除了“换顺序即可修复”的无证据断言。编译选项以当前安装的 latexmk 帮助为依据；[latexmk](https://ctan.org/pkg/latexmk)、[minted](https://ctan.org/pkg/minted) 等外部工具及其手册保留各自许可，本仓库不重新许可它们。
 
 本批静态审阅与合成样例不能证明所有字体、引擎、编辑器或飞书版本兼容；真实外部服务结果以对应任务的实际授权与回执为准。
+
+## 声音设计
+
+[`yushen-sound-design`](skills/yushen-sound-design/README.md) 整理自一次读写背景声设计实践，采用匿名的单人偏好和离线测量作例子。[研究、标准、工程文档和产品资料](skills/yushen-sound-design/references/sources.md)按用途列明来源与局限。仅链接和概述外部资料，不随包分发论文、录音、私有应用源码或第三方工具。根 MIT 许可适用于自有整理与脚本，外部作品保留各自权利。
