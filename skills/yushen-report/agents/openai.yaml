@@ -1,0 +1,4 @@
+interface:
+  display_name: "yushen-report"
+  short_description: "沿工程实际组织中文汇报，让听众从图中看清关键选择和验证结果"
+  default_prompt: "用 $yushen-report 把项目资料做成中文现场汇报，按实际流程排页，让听众从图和数据看清每次选择及其结果。"

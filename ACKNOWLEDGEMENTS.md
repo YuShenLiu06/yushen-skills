@@ -70,3 +70,7 @@
 ## 声音设计
 
 [`yushen-sound-design`](skills/yushen-sound-design/README.md) 整理自一次读写背景声设计实践，采用匿名的单人偏好和离线测量作例子。[研究、标准、工程文档和产品资料](skills/yushen-sound-design/references/sources.md)按用途列明来源与局限。仅链接和概述外部资料，不随包分发论文、录音、私有应用源码或第三方工具。根 MIT 许可适用于自有整理与脚本，外部作品保留各自权利。
+
+## 现场汇报
+
+[`yushen-report`](skills/yushen-report/README.md) 整理自工程汇报的多轮演讲与改稿实践。示例《包套校准与 TC4 盘件仿真》署名 YuShen06。母版保留 [You 等的试验数据与图表](https://doi.org/10.1016/j.jmrt.2020.01.055)、[Meng 等的粉末物性表](https://doi.org/10.3390/met13071319)和 [REIMPRO 的材料数据](http://www.reimpro.co.za/files/SX%20304-304L%20Technical%20Data.pdf)的出处。图表、字体与三维显示库的声明见[第三方说明](THIRD_PARTY_NOTICES.txt)及 HTML 内的原始标注。
