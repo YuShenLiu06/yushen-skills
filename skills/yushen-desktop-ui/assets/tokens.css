@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Universal Desktop / PC UI Design Tokens (v0.1)
+   Pure monochrome grayscale base + single restrained classic blue accent.
+   ========================================================================== */
+
+:root {
+  /* Typography — closed 6-step scale, universal 400 weight */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas,
+    monospace;
+
+  --font-size-micro: 11px;
+  --font-size-body: 12px;
+  --font-size-section: 13px;
+  --font-size-panel: 14px;
+  --font-size-dialog: 16px;
+  --font-size-glyph: 28px;
+
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+
+  /* Monochrome Surfaces */
+  --bg-canvas: #f2f3f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --bg-hover: #eef0f3;
+  --bg-active: #e5e8ed;
+  --bg-mask: rgba(15, 20, 28, 0.45);
+
+  /* Monochrome Ink (3-step lightness hierarchy) */
+  --text-primary: #1f2329;
+  --text-secondary: #5c6370;
+  --text-muted: #8a929e;
+  --text-on-accent: #ffffff;
+
+  /* Monochrome Borders & Dividers */
+  --border: #e3e6eb;
+  --border-strong: #cdd2da;
+  --border-subtle: #edf0f4;
+
+  /* Single Restrained Accent — Classic Word Blue */
+  --accent: #2b579a;
+  --accent-hover: #23477f;
+  --accent-active: #1c3a69;
+  --accent-soft: #eef3fa;
+  --accent-border: #b8cae6;
+  --accent-text: #2b579a;
+  --accent-ring: rgba(43, 87, 154, 0.28);
+
+  /* Restrained Semantic Status (used sparingly, never rainbow pills) */
+  --danger: #a62b2b;
+  --danger-hover: #8d2222;
+  --danger-bg: #fdf2f2;
+  --danger-border: #e7c0c0;
+  --success: #237a57;
+  --success-bg: #f1f8f5;
+  --success-border: #c2dfd2;
+  --warning: #9a6314;
+  --warning-bg: #fcf7ee;
+  --warning-border: #e7d4b3;
+
+  /* Spacing — strict 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --workbench-gap: 2px;
+
+  /* Radii — strict functional tiers */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+  --radius-card: 12px;
+  --radius-modal: 14px;
+  --radius-switch: 10px;
+
+  /* Vertical Chrome Heights (42 / 26 = 1.615 ≈ φ) */
+  --topbar-height: 42px;
+  --pane-header-height: 40px;
+  --statusbar-height: 26px;
+  --statusbar-control-height: 22px;
+  --action-bar-height: 48px;
+  --control-h: 32px;
+  --control-h-lg: 36px;
+  --icon-btn-size: 28px;
+
+  /* Workbench Adaptive Proportions (P2 Golden -> Silver clamp curve) */
+  --activity-rail-width: 44px;
+  --pane-left-width: clamp(224px, calc(114px + 8.75vw), 338px);
+  --pane-right-width: clamp(244px, calc(134px + 8.75vw), 358px);
+
+  /* Subtle elevation (only for floating popovers/modals, never flat panels) */
+  --shadow-popover: 0 4px 16px rgba(15, 20, 28, 0.08);
+  --shadow-modal: 0 12px 36px rgba(15, 20, 28, 0.14);
+}
+
+/* Optional Dark Theme Override (preserves exact token contract) */
+html[data-theme="dark"] {
+  --bg-canvas: #14161a;
+  --bg-surface: #1c1f24;
+  --bg-subtle: #23272e;
+  --bg-hover: #2a2f38;
+  --bg-active: #323843;
+  --bg-mask: rgba(0, 0, 0, 0.65);
+
+  --text-primary: #eceef2;
+  --text-secondary: #adb4c0;
+  --text-muted: #7c8492;
+  --text-on-accent: #ffffff;
+
+  --border: #2e343e;
+  --border-strong: #414957;
+  --border-subtle: #252a32;
+
+  --accent: #4c7cc9;
+  --accent-hover: #5c8ad4;
+  --accent-active: #3c69b2;
+  --accent-soft: rgba(76, 124, 201, 0.16);
+  --accent-border: rgba(76, 124, 201, 0.42);
+  --accent-text: #8bb4f5;
+  --accent-ring: rgba(139, 180, 245, 0.34);
+
+  --danger: #d45d5d;
+  --danger-hover: #e06f6f;
+  --danger-bg: rgba(212, 93, 93, 0.14);
+  --danger-border: rgba(212, 93, 93, 0.36);
+  --success: #45a87d;
+  --success-bg: rgba(69, 168, 125, 0.14);
+  --success-border: rgba(69, 168, 125, 0.34);
+  --warning: #d19a47;
+  --warning-bg: rgba(209, 154, 71, 0.14);
+  --warning-border: rgba(209, 154, 71, 0.34);
+
+  --shadow-popover: 0 4px 18px rgba(0, 0, 0, 0.36);
+  --shadow-modal: 0 12px 40px rgba(0, 0, 0, 0.52);
+}

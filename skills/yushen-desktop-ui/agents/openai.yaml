@@ -1,0 +1,4 @@
+interface:
+  display_name: "桌面端与 PC 端 UI 工艺"
+  short_description: "以纯黑白灰+单一主色、全 400 去加粗、同屏不重复、跨页同象限锁位、黄金→白银比例与零依赖静态门禁打造工程级 PC 界面"
+  default_prompt: "请用 $yushen-desktop-ui 重构或审查这个 PC 端工作台／管理后台的前端 UI，接入设计基座并跑通静态门禁与三档视口实机验收。"

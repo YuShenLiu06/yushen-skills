@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Universal Centralized Scrollbars (v0.2 — Cross-browser Desktop/PC Baseline)
+   10px track / 6px visible thumb / 2px transparent inset on each side.
+   Reuses the 3-step monochrome grayscale state ramp.
+   CRITICAL: scrollbar-width MUST sit inside @supports not selector(::-webkit-scrollbar)
+   so modern Chromium does not override ::-webkit-scrollbar with OS overlay/11px bars.
+   ========================================================================== */
+
+@media (forced-colors: none) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-width: 24px;
+    min-height: 24px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    background-color: var(--border);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--text-primary);
+  }
+
+  /* Standard properties override pseudo-elements on newer Chromium. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+  }
+}

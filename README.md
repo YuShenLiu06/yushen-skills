@@ -29,6 +29,7 @@
 | 创建本地可编辑流程图 | [可编辑图](skills/editable-flowchart/README.md) |
 | 按实际工作流程组织中文演讲，制作离线 HTML 汇报 | [现场汇报](skills/yushen-report/README.md) |
 | 合成环境声、排查音量与盲听对比 | [声音设计](skills/yushen-sound-design/README.md) |
+| PC 端工作台、画布与管理后台 UI 重构及静态门禁 | [桌面端 UI 工艺](skills/yushen-desktop-ui/README.md) |
 
 说明页供人阅读，实际执行规则在各目录的 `SKILL.md`。
 

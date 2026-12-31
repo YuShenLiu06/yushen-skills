@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Universal Workbench & Admin Shell Primitives (v0.2 — Desktop/PC Baseline)
+   Drop-in structural primitives:
+   - Rounded independent panes (8px radius, 1px border, 2px uniform gap)
+   - Inset horizontal dividers (4px transparent ends — never seal rounded outer corners)
+   - Cross-platform 100cqi scrollbar padding symmetry (zero overlay clash on macOS/Windows)
+   - Frameless single-SVG icon buttons (.icon-btn) for refresh/reset/back/close
+   - Symmetric custom <select> chevron
+   - Zero-occupancy 3-dot WorkbenchSash reusing scrollbar 3-step grayscale ramp
+   - Cross-pane 0px aligned 48px bottom action bar with 36px primary CTA
+   ========================================================================== */
+
+:root {
+  --divider-inset-h: linear-gradient(
+      to right,
+      transparent var(--space-1),
+      var(--border) var(--space-1) calc(100% - var(--space-1)),
+      transparent 0
+    )
+    1 0;
+}
+
+/* Independent rounded panes */
+.workbench-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: var(--workbench-gap);
+  padding: var(--workbench-gap);
+  background: var(--bg-canvas);
+}
+
+.workbench-pane {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* Internal horizontal dividers inside rounded panes MUST NOT seal outer corners */
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: var(--pane-header-height);
+  padding: 0 var(--space-4);
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  border-image: var(--divider-inset-h);
+}
+
+.pane-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pane-section {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.pane-section + .pane-section {
+  border-top: 1px solid var(--border);
+  border-image: var(--divider-inset-h);
+}
+
+/* Cross-platform scrollbar symmetry: classic scrollbar sits inside 16px inset;
+   macOS overlay scrollbar (100% === 100cqi) preserves full 16px right padding -> zero clash. */
+@supports (width: 1cqi) {
+  .pane-scroll .pane-section,
+  .pane-scroll .section-summary,
+  .pane-scroll .section-body {
+    padding-inline-end: max(var(--space-1), var(--space-4) + 100% - 100cqi);
+  }
+}
+
+/* Shared 48px bottom action row (cross-pane 0px aligned, 36px CTA) */
+.pane-action-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  height: var(--action-bar-height);
+  padding: 0 var(--space-4);
+  border-top: 1px solid var(--border);
+  border-image: var(--divider-inset-h);
+}
+
+.btn-workbench {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-h-lg);
+  min-height: var(--control-h-lg);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-section);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+/* Frameless single-SVG icon button for refresh, back, reset, close, sidebar toggle */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-btn-size);
+  height: var(--icon-btn-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+.icon-btn:disabled {
+  color: var(--text-muted);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Uniform custom <select> with symmetric chevron spacing */
+select.ui-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  height: var(--control-h);
+  min-height: var(--control-h);
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%235c6370' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--text-primary);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+select.ui-select:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+/* Zero-occupancy 3-dot vertical sash centered inside the 2px --workbench-gap */
+.workbench-sash {
+  position: absolute;
+  top: var(--workbench-gap);
+  bottom: var(--workbench-gap);
+  width: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  background: transparent;
+  user-select: none;
+  touch-action: none;
+  z-index: 15;
+}
+
+.workbench-sash[hidden] {
+  display: none;
+}
+
+.workbench-sash::after {
+  content: "";
+  position: absolute;
+  top: var(--radius-lg);
+  bottom: var(--radius-lg);
+  left: 4px;
+  width: 2px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 0.16s ease 0.12s;
+}
+
+.workbench-sash:hover::after,
+.workbench-sash:focus-visible::after {
+  background: var(--text-muted);
+}
+
+.workbench-sash.dragging::after {
+  background: var(--text-primary);
+  transition-delay: 0s;
+}
+
+.workbench-sash:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+.workbench-sash-grip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  pointer-events: none;
+}
+
+.workbench-sash-dot {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.workbench-sash:hover .workbench-sash-dot,
+.workbench-sash:focus-visible .workbench-sash-dot {
+  background: var(--text-muted);
+}
+
+.workbench-sash.dragging .workbench-sash-dot {
+  background: var(--text-primary);
+}
+
+body.workbench-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* Balanced 3-slot 26px single global status bar (1fr auto 1fr) */
+.statusbar-balanced {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  flex: none;
+  height: var(--statusbar-height);
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+}
+
+.statusbar-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.statusbar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Restrained neutral Toast (no saturated solid color blocks) */
+.ui-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--font-size-body);
+}
+
+.ui-toast-success {
+  border-left-color: var(--success);
+}
+
+.ui-toast-error {
+  border-left-color: var(--danger);
+}
+
+.ui-toast-warn {
+  border-left-color: var(--warning);
+}
